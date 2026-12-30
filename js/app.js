@@ -1408,18 +1408,21 @@ window.DanceMVP = window.DanceMVP || {};
     renderParentSimulator(state);
   }
 
+  function applyViewMode(mode) {
+    ui.viewMode = mode;
+    document.querySelectorAll("[data-view-mode]").forEach((b) =>
+      b.classList.toggle("active", b.dataset.viewMode === mode)
+    );
+    const shell = document.getElementById("stageShell");
+    shell.classList.remove("mode-dual", "mode-teacher", "mode-parent");
+    shell.classList.add(`mode-${ui.viewMode}`);
+  }
+
   function init() {
-    // 顶部视图模式切换
+    // 顶部视图模式切换（手机端默认高亮“教师端 App”）
+    applyViewMode(window.innerWidth <= 900 ? "teacher" : "dual");
     document.querySelectorAll("[data-view-mode]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        ui.viewMode = btn.dataset.viewMode;
-        document.querySelectorAll("[data-view-mode]").forEach((b) =>
-          b.classList.toggle("active", b === btn)
-        );
-        const shell = document.getElementById("stageShell");
-        shell.classList.remove("mode-dual", "mode-teacher", "mode-parent");
-        shell.classList.add(`mode-${ui.viewMode}`);
-      });
+      btn.addEventListener("click", () => applyViewMode(btn.dataset.viewMode));
     });
 
     // 底部 4 个工作流 Tab
