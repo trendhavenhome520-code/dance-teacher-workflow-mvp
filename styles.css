@@ -950,22 +950,54 @@ textarea.input-box {
   transform: translateX(-50%) translateY(0);
 }
 
-/* 响应式：手机访问时隐藏假手机框，直接铺满屏幕 */
+/* 响应式：手机访问时隐藏假手机框，直接铺满一屏视口（零外层滚动） */
 @media (max-width: 900px) {
+  body {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .top-toolbar {
+    position: relative;
+    padding: 8px 12px;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .brand-badge {
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+    border-radius: 10px;
+  }
+  .brand-subtitle {
+    display: none;
+  }
   .stage-shell {
-    padding: 8px;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    padding: 0;
+    overflow: hidden;
   }
   .stage-shell.mode-dual .parent-device-column {
     display: none;
+  }
+  .device-column {
+    height: 100%;
+    max-width: 100%;
+    gap: 0;
   }
   .device-label {
     display: none;
   }
   .phone-frame {
     border: none;
-    border-radius: 18px;
-    height: calc(100vh - 90px);
-    min-height: 580px;
+    border-radius: 0;
+    box-shadow: none;
+    height: 100%;
+    min-height: 0;
     max-width: 100%;
   }
   .dual-only-btn {
